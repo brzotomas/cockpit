@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Projekt 226",
+  "short_name": "226",
+  "description": "Ráno, mise dne a večerní uzávěrka.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ff4a1f",
+  "theme_color": "#ff4a1f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

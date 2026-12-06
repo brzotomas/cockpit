@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="226">
+<meta name="theme-color" content="#ff4a1f">
+<meta name="format-detection" content="telephone=no">
+<title>Projekt 226</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head><body>
+
+<header class="cap"><div class="in">
+  <div class="top"><h1>Projekt 226</h1><span id="date"></span></div>
+  <section class="bib" aria-label="Dnešní startovní číslo"><i></i><i></i><i></i><i></i>
+    <p class="chap">Kapitola 1: maraton do Štědrého dne</p>
+    <div class="num"><strong class="big" id="day">0</strong><div><span id="dayLbl"></span><strong class="big" id="km"></strong><span id="left"></span></div></div>
+    <ol id="strip" aria-label="Uzavřené dny"></ol>
+  </section>
+  <p id="why"></p>
+</div></header>
+
+<main>
+<!-- DNES -->
+<div class="tab" id="t-dnes">
+  <section id="setup" class="card">
+    <h2>Vlož kód od Clauda</h2>
+    <p class="sub">Zkopíruj ho v chatu a klepni sem. Nastaví mise i to, co sleduješ. Zůstane jen v telefonu.</p>
+    <button class="go" id="paste" type="button">Vložit ze schránky</button>
+    <textarea id="code" aria-label="Kód od Clauda" placeholder="Nebo ho vlož sem"></textarea>
+    <p class="err" id="codeErr" role="status"></p>
+    <button class="link" id="noCode" type="button">Začít bez kódu</button>
+  </section>
+
+  <section id="stop" class="say" hidden><b>Včera jsi den neuzavřel</b><p>Stavba okének stojí, dokud neuzavřeš dnešek.</p></section>
+
+  <section id="rano">
+    <h2 id="ranoH"></h2>
+    <div class="say" id="noteBox" hidden><b>Včera večer sis napsal</b><p id="noteT"></p></div>
+    <button class="go hot" id="go" type="button">Nohy na zem</button>
+    <ul class="list" id="steps"></ul>
+    <button class="link" id="mini" type="button"></button>
+  </section>
+
+  <section id="mise">
+    <h2>Mise dne</h2>
+    <p class="sub">Tu první odbav do 11:00, než ti dojde energie.</p>
+    <ul class="list" id="missions"></ul>
+    <p class="lock" id="lock" role="status"></p>
+    <p class="sub">Aby energie vydržela: po obědě 10 minut ven, poslední kafe ve 14:00.</p>
+  </section>
+
+  <section id="vecer">
+    <div id="dnesF" class="stack">
+      <h2>Uzavři dnešek</h2>
+      <div class="f"><label for="kmI">Kolik kilometrů jsi dnes ušel</label>
+        <div class="step"><button type="button" id="kmM" aria-label="Ubrat půl kilometru">−</button><input id="kmI" type="text" inputmode="decimal" placeholder="0"><button type="button" id="kmP" aria-label="Přidat půl kilometru">+</button></div></div>
+      <div class="f"><b>Jak na tom jsi</b><span class="sub">0 je nic, 10 je maximum. Piš to, jak to je.</span><div id="sliders"></div></div>
+      <div class="f"><label for="sleep">Kolik hodin jsi dnes v noci spal</label><input id="sleep" type="text" inputmode="decimal" placeholder="třeba 7"></div>
+      <div class="f"><label for="txt">Co dnes nešlo a co se povedlo</label><textarea id="txt" placeholder="Stačí jedna věta, klidně ji nadiktuj."></textarea></div>
+    </div>
+    <h2 id="prepH">Nachystej zítřek</h2>
+    <p class="sub">Večer máš energii, ráno ne. Tak to rozhodni teď a ráno jen jeď.</p>
+    <div class="f"><label for="note">Vzkaz rannímu sobě</label><textarea id="note" placeholder="Co si máš přečíst ve chvíli, kdy se ti nebude chtít vstát?"></textarea></div>
+    <div class="f"><label for="ms">Mise na zítra, nejvýš tři, každá na řádek</label><textarea id="ms" placeholder="Nejtěžší napiš první"></textarea></div>
+    <div class="f"><label for="wake">Budík na zítra</label><input id="wake" type="time"></div>
+    <button class="go" id="close" type="button">Uzavřít den</button>
+    <div id="bye" class="say" hidden><b id="byeH">Hotovo</b><p>Telefon dej nabíjet mimo dosah postele, ať kvůli budíku musíš vstát.</p></div>
+    <button class="go alt" id="report" type="button" hidden>Zkopírovat výsledek pro Clauda</button>
+  </section>
+  <button class="link" id="early" type="button">Uzavřít den už teď</button>
+</div>
+
+<!-- OKÉNKA -->
+<div class="tab" id="t-okna" hidden>
+  <section>
+    <h2>Okénka</h2>
+    <p class="sub" id="oknaP"></p>
+    <ol id="doors"></ol>
+    <div class="say" id="doorD" role="status"><b id="doorH"></b><p id="doorT"></p></div>
+  </section>
+</div>
+
+<!-- POKROK -->
+<div class="tab" id="t-pokrok" hidden>
+  <section>
+    <h2 id="kmH"></h2>
+    <figure class="fig"><svg id="kmC" role="img" aria-labelledby="kmH"></svg><div id="tip" hidden></div></figure>
+  </section>
+  <section><h2>Jak ti je</h2><div id="multi"></div></section>
+  <section><h2>Deník</h2><div class="log" id="log"></div><button class="link" id="copyLog" type="button">Zkopírovat deník</button></section>
+</div>
+
+<!-- JÁ -->
+<div class="tab" id="t-ja" hidden>
+  <section class="stack">
+    <h2>Já</h2>
+    <div class="f"><label for="whyI">Proč to dělám</label><input id="whyI" type="text" placeholder="Jedna věta, kterou uvidíš každý den"></div>
+    <div class="f"><label for="wakeD">Obvyklý budík</label><input id="wakeD" type="time"></div>
+    <div class="f"><label for="video">Moje ranní video (odkaz)</label><input id="video" type="url" inputmode="url" placeholder="https://"></div>
+    <div class="f"><label for="reward">Odměna, která je do splnění zamčená</label><input id="reward" type="text"></div>
+    <div class="f"><label for="pains">Co sledovat (bolest, oddělit čárkou)</label><input id="pains" type="text"></div>
+  </section>
+  <section class="stack">
+    <h2>Záloha</h2>
+    <p class="sub">Data jsou jen v tomhle telefonu. Jednou za čas si je zkopíruj do poznámek.</p>
+    <button class="go alt" id="backup" type="button">Zkopírovat zálohu</button>
+    <button class="link" id="restore" type="button">Vložit kód nebo zálohu</button>
+    <p class="sub" id="ver"></p>
+  </section>
+</div>
+</main>
+
+<nav id="nav" aria-label="Hlavní"><button type="button" data-t="dnes"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="5"/><path d="M12 3v2M4 13H2m20 0h-2M5.6 6.6 7 8m11.4-1.4L17 8M3 21h18"/></svg>Dnes</button><button type="button" data-t="okna"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Okénka</button><button type="button" data-t="pokrok"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-6 4 3 7-9"/></svg>Pokrok</button><button type="button" data-t="ja"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Já</button></nav>
+
+<!-- RANNÍ REŽIM -->
+<div id="run" role="dialog" aria-modal="true" aria-label="Ranní režim" hidden>
+  <div id="sun"></div>
+  <ol id="runP"></ol>
+  <div id="runB"><p id="runN"></p><strong class="big" id="runT"></strong><p id="runS"></p></div>
+  <div id="runF"><strong class="big" id="runC" role="timer"></strong><a class="link" id="runV" hidden target="_blank" rel="noopener">Pustit moje video. Jedno, pak dál.</a>
+    <button class="go" id="runOk" type="button">Hotovo</button>
+    <div class="row"><button class="link" id="runSkip" type="button">Tohle dnes ne</button><button class="link" id="runX" type="button">Zavřít</button></div></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>
